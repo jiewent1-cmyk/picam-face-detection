@@ -617,7 +617,7 @@ def main():
             width = x2 - x
             height = y2 - y
             # draw a rectangle over detected face
-            cv2.rectangle(img, (x, y), (x2, y2), (255, 0, 0), 5)
+            #cv2.rectangle(img, (x, y), (x2, y2), (255, 0, 0), 5)
             # now place cat head over face
             # Use cached cat head image, only resize
             catHeadImg = cv2.resize(cached_cat_head, (width, height))
