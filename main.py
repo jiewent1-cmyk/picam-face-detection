@@ -595,6 +595,8 @@ def main():
         
         # get the image from the camera
         img = camera.capture_array()
+
+        img = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
         
         # Frame skipping: perform inference every frame_skip frames
         if frame_counter % frame_skip == 0:
@@ -685,6 +687,9 @@ def main():
             cv2.putText(img, line, (x_pos, 25 + i * 20), font, 0.5, (255, 255, 0), 1)
 
         # display the final image with detection borders
+        # Set window size to standard 640x480 (matches camera resolution)
+        cv2.namedWindow("Detected Heads", cv2.WINDOW_NORMAL)
+        cv2.resizeWindow("Detected Heads", 640, 480)
         cv2.imshow("Detected Heads", img)
 
         # wait for the window to update
